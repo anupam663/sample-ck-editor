@@ -3,53 +3,85 @@ import CustomEditor from "./components/CustomEditor";
 import "./App.css";
 
 function App() {
-  const [goal, setGoal] = useState("<p>Enter your goal here...</p>");
-  const [problem, setProblem] = useState("<p>Describe the problem...</p>");
-  const [approach, setApproach] = useState("<p>Outline your approach...</p>");
+  const [goal, setGoal] = useState("");
+  const [problem, setProblem] = useState("");
+  const [approach, setApproach] = useState("");
+  const [isPreview, setIsPreview] = useState(false);
 
   const handleSubmit = () => {
-    console.log("Goal:", goal);
-    console.log("Problem:", problem);
-    console.log("Approach:", approach);
-
-    // Send data to your backend
-    // fetch('/api/save', { method: 'POST', body: JSON.stringify({ goal, problem, approach }) })
+    console.log("Submitting content...");
+    console.log({ goal, problem, approach });
+    alert("Content submitted successfully! Check the console for details.");
   };
 
   return (
     <div className="app-container">
-      <h1>Multiple CKEditor Instances Demo</h1>
+      <h1>CKEditor Demo</h1>
 
-      <div className="editor-section">
-        <h2>Goal</h2>
-        <CustomEditor
-          value={goal}
-          onChange={setGoal}
-          placeholder="What is your goal?"
-        />
+      <div style={{ textAlign: "center", marginBottom: "30px" }}>
+        <button
+          className="submit-btn"
+          style={{
+            display: "inline-block",
+            margin: "0 10px",
+            backgroundColor: isPreview ? "#6c757d" : "#007bff",
+          }}
+          onClick={() => setIsPreview(!isPreview)}
+        >
+          {isPreview ? "Edit Content" : "Preview Mode"}
+        </button>
       </div>
 
-      <div className="editor-section">
-        <h2>Problem Statement</h2>
-        <CustomEditor
-          value={problem}
-          onChange={setProblem}
-          placeholder="Describe the problem you're solving"
-        />
-      </div>
+      {!isPreview ? (
+        <>
+          <div className="editor-section">
+            <h2>Goal</h2>
+            <CustomEditor
+              value={goal}
+              onChange={setGoal}
+              placeholder="What is your goal?"
+            />
+          </div>
 
-      <div className="editor-section">
-        <h2>Approach</h2>
-        <CustomEditor
-          value={approach}
-          onChange={setApproach}
-          placeholder="How will you approach this?"
-        />
-      </div>
+          <div className="editor-section">
+            <h2>Problem Statement</h2>
+            <CustomEditor
+              value={problem}
+              onChange={setProblem}
+              placeholder="Describe the problem you're solving"
+            />
+          </div>
 
-      <button className="submit-btn" onClick={handleSubmit}>
-        Submit All Content
-      </button>
+          <div className="editor-section">
+            <h2>Approach</h2>
+            <CustomEditor
+              value={approach}
+              onChange={setApproach}
+              placeholder="How will you approach this?"
+            />
+          </div>
+
+          <button className="submit-btn" onClick={handleSubmit}>
+            Submit All Content
+          </button>
+        </>
+      ) : (
+        <div className="preview-container">
+          <h2>Content Preview</h2>
+          <div className="preview-item">
+            <h3>Goal</h3>
+            <div dangerouslySetInnerHTML={{ __html: goal }} />
+          </div>
+          <div className="preview-item">
+            <h3>Problem Statement</h3>
+            <div dangerouslySetInnerHTML={{ __html: problem }} />
+          </div>
+          <div className="preview-item">
+            <h3>Approach</h3>
+            <div dangerouslySetInnerHTML={{ __html: approach }} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

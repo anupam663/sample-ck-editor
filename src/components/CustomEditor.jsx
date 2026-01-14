@@ -21,6 +21,12 @@ import {
   TableCellProperties,
   BlockQuote,
   MediaEmbed,
+  Alignment,
+  FontColor,
+  FontBackgroundColor,
+  FontFamily,
+  FontSize,
+  Highlight,
 } from "ckeditor5";
 import "ckeditor5/ckeditor5.css";
 import CustomUploadAdapterPlugin from "../utils/uploadAdapter";
@@ -53,6 +59,12 @@ export default function CustomEditor({
       TableCellProperties,
       BlockQuote,
       MediaEmbed,
+      Alignment,
+      FontColor,
+      FontBackgroundColor,
+      FontFamily,
+      FontSize,
+      Highlight,
     ],
     toolbar: [
       "undo",
@@ -71,8 +83,19 @@ export default function CustomEditor({
       "insertTable",
       "blockQuote",
       "mediaEmbed",
+      "|",
+      "alignment",
+      "|",
+      "fontSize",
+      "fontFamily",
+      "fontColor",
+      "fontBackgroundColor",
+      "highlight",
     ],
     image: {
+      insert: {
+        type: "auto",
+      },
       toolbar: [
         "imageStyle:inline",
         "imageStyle:block",
