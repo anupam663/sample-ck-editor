@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import {
   ClassicEditor,
@@ -27,6 +28,21 @@ import {
   FontFamily,
   FontSize,
   Highlight,
+  Underline,
+  Strikethrough,
+  Subscript,
+  Superscript,
+  Code,
+  FindAndReplace,
+  Indent,
+  IndentBlock,
+  HorizontalLine,
+  SpecialCharacters,
+  SpecialCharactersEssentials,
+  RemoveFormat,
+  SourceEditing,
+  PageBreak,
+  WordCount,
 } from "ckeditor5";
 import "ckeditor5/ckeditor5.css";
 import CustomUploadAdapterPlugin from "../utils/uploadAdapter";
@@ -34,6 +50,7 @@ import CustomUploadAdapterPlugin from "../utils/uploadAdapter";
 export default function CustomEditor({
   value,
   onChange,
+  onReady,
   placeholder = "Start typing...",
 }) {
   const editorConfig = {
@@ -41,6 +58,11 @@ export default function CustomEditor({
     plugins: [
       Bold,
       Italic,
+      Underline,
+      Strikethrough,
+      Subscript,
+      Superscript,
+      Code,
       Paragraph,
       Essentials,
       Undo,
@@ -65,32 +87,56 @@ export default function CustomEditor({
       FontFamily,
       FontSize,
       Highlight,
+      FindAndReplace,
+      Indent,
+      IndentBlock,
+      HorizontalLine,
+      SpecialCharacters,
+      SpecialCharactersEssentials,
+      RemoveFormat,
+      SourceEditing,
+      PageBreak,
+      WordCount,
     ],
     toolbar: [
       "undo",
       "redo",
       "|",
+      "sourceEditing",
+      "findAndReplace",
+      "|",
       "heading",
       "|",
       "bold",
       "italic",
-      "link",
+      "underline",
+      "strikethrough",
+      "subscript",
+      "superscript",
+      "code",
+      "removeFormat",
+      "|",
+      "fontFamily",
+      "fontSize",
+      "fontColor",
+      "fontBackgroundColor",
+      "highlight",
+      "|",
+      "alignment",
       "|",
       "bulletedList",
       "numberedList",
+      "outdent",
+      "indent",
       "|",
+      "link",
       "insertImage",
       "insertTable",
       "blockQuote",
       "mediaEmbed",
-      "|",
-      "alignment",
-      "|",
-      "fontSize",
-      "fontFamily",
-      "fontColor",
-      "fontBackgroundColor",
-      "highlight",
+      "horizontalLine",
+      "pageBreak",
+      "specialCharacters",
     ],
     image: {
       insert: {
@@ -123,6 +169,11 @@ export default function CustomEditor({
       editor={ClassicEditor}
       data={value}
       config={editorConfig}
+      onReady={(editor) => {
+        if (onReady) {
+          onReady(editor);
+        }
+      }}
       onChange={(event, editor) => {
         const data = editor.getData();
         onChange(data);

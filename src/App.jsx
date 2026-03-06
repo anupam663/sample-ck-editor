@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import CustomEditor from "./components/CustomEditor";
 import "./App.css";
 
@@ -7,6 +7,18 @@ function App() {
   const [problem, setProblem] = useState("");
   const [approach, setApproach] = useState("");
   const [isPreview, setIsPreview] = useState(false);
+
+  const goalWordCountRef = useRef(null);
+  const problemWordCountRef = useRef(null);
+  const approachWordCountRef = useRef(null);
+
+  const handleWordCountReady = (editor, containerRef) => {
+    const wordCountPlugin = editor.plugins.get("WordCount");
+    if (containerRef.current) {
+      containerRef.current.innerHTML = "";
+      containerRef.current.appendChild(wordCountPlugin.wordCountContainer);
+    }
+  };
 
   const handleSubmit = () => {
     console.log("Submitting content...");
@@ -40,7 +52,11 @@ function App() {
               value={goal}
               onChange={setGoal}
               placeholder="What is your goal?"
+              onReady={(editor) =>
+                handleWordCountReady(editor, goalWordCountRef)
+              }
             />
+            <div className="word-count-bar" ref={goalWordCountRef}></div>
           </div>
 
           <div className="editor-section">
@@ -49,7 +65,11 @@ function App() {
               value={problem}
               onChange={setProblem}
               placeholder="Describe the problem you're solving"
+              onReady={(editor) =>
+                handleWordCountReady(editor, problemWordCountRef)
+              }
             />
+            <div className="word-count-bar" ref={problemWordCountRef}></div>
           </div>
 
           <div className="editor-section">
@@ -58,7 +78,11 @@ function App() {
               value={approach}
               onChange={setApproach}
               placeholder="How will you approach this?"
+              onReady={(editor) =>
+                handleWordCountReady(editor, approachWordCountRef)
+              }
             />
+            <div className="word-count-bar" ref={approachWordCountRef}></div>
           </div>
 
           <button className="submit-btn" onClick={handleSubmit}>
