@@ -43,9 +43,12 @@ import {
   SourceEditing,
   PageBreak,
   WordCount,
+  CKFinder,
+  CKFinderUploadAdapter,
+  FileRepository,
 } from "ckeditor5";
 import "ckeditor5/ckeditor5.css";
-import CustomUploadAdapterPlugin from "../utils/uploadAdapter";
+// import CustomUploadAdapterPlugin from "../utils/uploadAdapter"; // Replaced by CKFinder
 
 export default function CustomEditor({
   value,
@@ -97,6 +100,9 @@ export default function CustomEditor({
       SourceEditing,
       PageBreak,
       WordCount,
+      CKFinder,
+      CKFinderUploadAdapter,
+      FileRepository,
     ],
     toolbar: [
       "undo",
@@ -137,6 +143,8 @@ export default function CustomEditor({
       "horizontalLine",
       "pageBreak",
       "specialCharacters",
+      "|",
+      "ckfinder",
     ],
     image: {
       insert: {
@@ -161,7 +169,12 @@ export default function CustomEditor({
       ],
     },
     placeholder: placeholder,
-    extraPlugins: [CustomUploadAdapterPlugin],
+    ckfinder: {
+      // Demo connector URL for CKFinder
+      uploadUrl:
+        "http://13.235.113.179/core/connector/php/connector.php?command=QuickUpload&type=Images&responseType=json",
+    },
+    // extraPlugins: [CustomUploadAdapterPlugin],
   };
 
   return (
