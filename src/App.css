@@ -121,3 +121,33 @@ h1 {
   border-top-left-radius: 4px !important;
   border-top-right-radius: 4px !important;
 }
+
+/* Force images to align left by default in CKEditor and Preview */
+.ck-content figure.image,
+.ck-content .image,
+.preview-container figure.image,
+.preview-container .image {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.ck-content figure.image.image-style-align-center,
+.ck-content figure.image.image-style-block-align-center,
+.ck-content .image-style-align-center,
+.ck-content .image-style-block-align-center,
+.preview-container figure.image.image-style-align-center,
+.preview-container figure.image.image-style-block-align-center {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.ck-content figure.image.image-style-align-right,
+.ck-content figure.image.image-style-block-align-right,
+.ck-content .image-style-align-right,
+.ck-content .image-style-block-align-right,
+.preview-container figure.image.image-style-align-right,
+.preview-container figure.image.image-style-block-align-right {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
